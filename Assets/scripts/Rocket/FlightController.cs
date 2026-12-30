@@ -64,7 +64,7 @@ public class FlightController : MonoBehaviour {
 	}
 
 	public void resetVelocity() {
-		rb.velocity = Vector3.zero;
+		rb.linearVelocity = Vector3.zero;
 		rb.angularVelocity = Vector3.zero;
 		foreach (ThrusterController thrusterController in thrusterControllers) {
 			thrusterController.throttle = 0;
@@ -76,9 +76,9 @@ public class FlightController : MonoBehaviour {
 	private float[] calculateThrusterSettings() {
 		List<float> currentThrusterSettings = new List<float>();
 		//print("setting velocity to: " + rb.velocity);
-		currentThrusterSettings.Add(rb.velocity.x);
-		currentThrusterSettings.Add(rb.velocity.y);
-		currentThrusterSettings.Add(rb.velocity.z);
+		currentThrusterSettings.Add(rb.linearVelocity.x);
+		currentThrusterSettings.Add(rb.linearVelocity.y);
+		currentThrusterSettings.Add(rb.linearVelocity.z);
 
 		Vector3 direction = getDirectionVector();
 		Debug.DrawLine(transform.position, transform.position + direction, Color.red);
