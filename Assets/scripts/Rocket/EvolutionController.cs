@@ -37,7 +37,7 @@ public class EvolutionController : MonoBehaviour {
 
 		int outputCount = simulators[0].getOutputsRequired();
 		brain = GPUNeuralNet.getInstance(inputsRequired, outputCount, layers, layerWidth);
-		population = new Population(null, (inputsRequired*layerWidth) + outputCount + (layerWidth*layers)+(layerWidth*layerWidth*layers), populationSize, .03, .3f, .7);
+		population = new Population(null, (layerWidth*inputsRequired) + outputCount + (layerWidth*layers)+(layerWidth*layers*layerWidth), populationSize, .03, .3f, .7);
 		runEvaluation();
 	}
 

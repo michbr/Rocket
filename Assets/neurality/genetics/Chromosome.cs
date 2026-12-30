@@ -68,7 +68,7 @@ public class Chromosome : System.IComparable<Chromosome> {
 
 	public static float generateRandomGene() {
 		System.Random random = GlobalRandom.getInstance().getRandom();
-		return (float)random.NextDouble() - (float)random.NextDouble();
+		return 1f;// (float)random.NextDouble() - (float)random.NextDouble();
 	}
 
 	public int CompareTo(Chromosome other) {
