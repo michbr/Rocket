@@ -33,7 +33,7 @@ public class RandomPathScenario : RocketEvaluationScenario {
 		print("Waypoint reached!!!");
 		timer -= 10;
 		closestDistance = 0f;
-		scenarioScore += 1.0;
+		scenarioScore += .1f;
 		++currentWaypoint;
 		if (currentWaypoint < flightPath.Count) {
 			flightPath[currentWaypoint].activate(this, rocketEvaluator.getTestSubject().gameObject);
@@ -54,7 +54,9 @@ public class RandomPathScenario : RocketEvaluationScenario {
 	}
 
 	protected override void onTimeout() {
+		RocketEvaluator rocketEvaluator = (RocketEvaluator)evaluator;
 		scenarioScore += 1.0 / (1.0 + closestDistance);
+		scenarioScore += 1.0 / (1.0 + Vector3.Distance(rocketEvaluator.getTestSubject().transform.position, flightPath[currentWaypoint].transform.position));
 	}
 
 	protected override void onUpdate() {

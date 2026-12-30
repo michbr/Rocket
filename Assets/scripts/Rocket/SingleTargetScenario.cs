@@ -5,7 +5,7 @@ public class SingleTargetScenario : RocketEvaluationScenario {
 	public Vector3 pos;
 	public bool closestDistanceAtEnd = true;
 	private float closestDistance = 0f;
-
+	
 	private FlightWaypoint waypoint;
 
 	public override void generateWaypoints() {
@@ -17,7 +17,7 @@ public class SingleTargetScenario : RocketEvaluationScenario {
 	}
 
 	public override void waypointReached() {
-		scenarioScore += .5;
+		scenarioScore += .1f;
 	}
 
 	protected override void onBegin() {
@@ -29,11 +29,8 @@ public class SingleTargetScenario : RocketEvaluationScenario {
 
 	protected override void onTimeout() {
 		RocketEvaluator rocketEvaluator = (RocketEvaluator)evaluator;
-		if (!closestDistanceAtEnd) {
-			scenarioScore += 1.0 / (1.0 + closestDistance);
-		} else {
-			scenarioScore += 1.0 / (1.0 + Vector3.Distance(rocketEvaluator.getTestSubject().transform.position, waypoint.transform.position));
-		}
+		scenarioScore += 1.0 / (1.0 + closestDistance);
+		scenarioScore += 1.0 / (1.0 + Vector3.Distance(rocketEvaluator.getTestSubject().transform.position, waypoint.transform.position));
 	}
 
 	protected override void onUpdate() {

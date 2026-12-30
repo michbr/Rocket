@@ -16,12 +16,21 @@ public class RocketEvaluator : AbstractEvaluator {
 
 	public EvolutionController evolutionator;
 
+	public void prepForGeneration() {
+		foreach (EvaluationScenario scenario in scenarios) {
+			if (scenario is SingleTargetScenario) {
+				((SingleTargetScenario)(scenario)).pos = Random.insideUnitSphere * 10f;
+			}
+		}
+	}
+
 	public override void startEvaluation(GPUNeuralNet brain, int index) {
 		this.brain = brain;
 		createTestSubject();
 		scenarios[0].startScenario(this);
 		cumulativeFitness = 0;
 		this.index = index;
+		
 	}
 
 	public int getOutputsRequired() {

@@ -17,9 +17,6 @@ public class EvolutionController : MonoBehaviour {
 	private double totalFitness;
 	private double bestFitness = 0;
 
-	private BestEntry currentBest;
-	private List<BestEntry> bests = new List<BestEntry>();
-
 	private int inputsRequired = 10;
 	private int layers = 40;
 	private int layerWidth = 11;
@@ -31,9 +28,11 @@ public class EvolutionController : MonoBehaviour {
 	void Start() {
 		for (int i = 0; i < conncurrentSimulators; ++i) {
 			RocketEvaluator simulator = Instantiate(simulatorPrefab);
+			simulator.prepForGeneration();
 			simulator.evolutionator = this;
 			simulators.Add(simulator);
 		}
+		
 
 		int outputCount = simulators[0].getOutputsRequired();
 		brain = GPUNeuralNet.getInstance(inputsRequired, outputCount, layers, layerWidth);
@@ -57,6 +56,9 @@ public class EvolutionController : MonoBehaviour {
 
 		currentChromosomeIndex = 0;
 		totalFitness = 0;
+		foreach(RocketEvaluator evaluator in simulators) {
+			evaluator.prepForGeneration();
+		}
 		runEvaluation();
 	}
 
